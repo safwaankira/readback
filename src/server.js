@@ -10,8 +10,8 @@ const PUB = new URL('../public/', import.meta.url).pathname;
 for (const d of ['notices', 'clips']) fs.mkdirSync(path.join(DATA, d), { recursive: true });
 
 // Limits live here, in code.
-const MAX_LINES = 8, MAX_CHARS = 140, MAX_RECORD = 12e6, PER_IP_HOUR = 30;
-const MAX_TRIES_TOTAL = Number(process.env.MAX_TRIES_TOTAL || 1400); // about $60 of API credit, then live checks stop
+const MAX_LINES = 8, MAX_CHARS = 140, MAX_RECORD = 12e6, PER_IP_HOUR = 60;
+const MAX_TRIES_TOTAL = Number(process.env.MAX_TRIES_TOTAL || 1400); // one try = one signing + one reading; about $60 of API credit, then live checks stop
 const SIGNERS = [{ avatar: 'v2-subject-2' }, { avatar: 'v2-subject-1' }, { avatar: 'v2-subject-3' }];
 const READER = 'iris.5.glance';
 // Sign-Speak's terms rule out medical emergencies and police use; an avatar is the wrong tool there anyway.
@@ -29,12 +29,12 @@ function limit(ip, n) {
 
 const notices = new Map();
 const file = (id) => path.join(DATA, 'notices', id + '.json');
-const save = (n) => fs.writeFileSync(file(n.id), JSON.stringify(n));
+const save = (n) => n.deleted || fs.writeFileSync(file(n.id), JSON.stringify(n));
 function load(id) {
   if (!/^[a-z0-9]{4,24}$/.test(id)) return null;
   if (notices.has(id)) return notices.get(id);
   for (const f of [file(id), path.join(PUB, 'examples', id + '.json')]) if (fs.existsSync(f)) {
-    const n = JSON.parse(fs.readFileSync(f));
+    const n = JSON.parse(fs.readFileSync(f)); if (!Array.isArray(n.lines)) return null;
     for (const l of n.lines) if (l.state === 'working') l.state = 'held'; // restarted mid-run: never assume a pass
     notices.set(id, n); return n;
   }
@@ -48,13 +48,17 @@ let running = 0; const waiting = [];
 async function slot(fn) { if (running >= 8) await new Promise((r) => waiting.push(r)); running++; try { return await fn(); } finally { running--; waiting.shift()?.(); } }
 
 async function tryLine(n, line, signer) {
-  const t = { signer: signer.avatar, step: 'signing' };
+  if (n.deleted) return {}; const t = { signer: signer.avatar, step: 'signing' };
   line.tries.push(t);
   await slot(async () => {
     spend();
     const g = await sign(line.text, signer);
     const name = randomBytes(8).toString('hex') + '.mp4';
-    fs.writeFileSync(path.join(DATA, 'clips', name), Buffer.from(await (await fetch(g.output.url)).arrayBuffer()));
+    const v = await fetch(g.output.url, { signal: AbortSignal.timeout(30000) });
+    if (!v.ok) throw new Error('The signed clip could not be downloaded.');
+    const bytes = Buffer.from(await v.arrayBuffer());
+    if (n.deleted) return;
+    fs.writeFileSync(path.join(DATA, 'clips', name), bytes);
     t.clip = '/clips/' + name; t.step = 'reading'; save(n);
     const r = await read({ url: g.output.url }, READER);
     Object.assign(t, { step: 'done', read: r.text, segment: r.segments[0]?.id, ...compare(line.text, r.text) });
@@ -63,6 +67,7 @@ async function tryLine(n, line, signer) {
 }
 async function runLine(n, line) {
   for (const s of SIGNERS) {
+    if (n.deleted) return;
     try {
       const t = await tryLine(n, line, s);
       if (t.status === 'match') { line.state = 'ready'; line.clip = t.clip; line.by = 'avatar'; save(n); return; }
@@ -115,6 +120,7 @@ async function route(req, res) {
     if (req.method === 'GET') return json(res, 200, open(n));
     if (req.method === 'DELETE') {
       if (!owns(n, req.headers['x-key'])) bad('Only the person who made this notice can delete it.', 403);
+      n.deleted = true;
       for (const l of n.lines) for (const t of l.tries) if (t.clip?.startsWith('/clips/')) fs.rmSync(path.join(DATA, 'clips', path.basename(t.clip)), { force: true });
       fs.rmSync(file(n.id), { force: true }); notices.delete(n.id); return json(res, 200, { ok: true });
     }

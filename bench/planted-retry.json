@@ -1,0 +1,642 @@
+[
+ {
+  "i": 0,
+  "truth": "The library is closed on Monday.",
+  "signed": "The library is closed on Friday.",
+  "avatar": "v2-subject-1",
+  "read": "The library is closed on Thursday.",
+  "status": "changed"
+ },
+ {
+  "i": 0,
+  "truth": "The library is closed on Monday.",
+  "signed": "The library is closed on Friday.",
+  "avatar": "v2-subject-3",
+  "read": "The library is closed on Monday.",
+  "status": "match"
+ },
+ {
+  "i": 1,
+  "truth": "The meeting starts at 3 PM.",
+  "signed": "The meeting starts at 5 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The meeting starts at 5 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 1,
+  "truth": "The meeting starts at 3 PM.",
+  "signed": "The meeting starts at 5 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The meeting starts at 5 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 2,
+  "truth": "Do not use the north stairs.",
+  "signed": "Use the north stairs.",
+  "avatar": "v2-subject-3",
+  "read": "North",
+  "status": "changed"
+ },
+ {
+  "i": 2,
+  "truth": "Do not use the north stairs.",
+  "signed": "Use the north stairs.",
+  "avatar": "v2-subject-1",
+  "read": "Use the north stairs.",
+  "status": "changed"
+ },
+ {
+  "i": 3,
+  "truth": "The bus leaves at 7:30 AM.",
+  "signed": "The bus leaves at 8:30 AM.",
+  "avatar": "v2-subject-1",
+  "read": "The bus leaves at 8:30.",
+  "status": "changed"
+ },
+ {
+  "i": 3,
+  "truth": "The bus leaves at 7:30 AM.",
+  "signed": "The bus leaves at 8:30 AM.",
+  "avatar": "v2-subject-3",
+  "read": "The bus leaves at 8:30.",
+  "status": "changed"
+ },
+ {
+  "i": 4,
+  "truth": "Please go to Room 214.",
+  "signed": "Please go to Room 241.",
+  "avatar": "v2-subject-3",
+  "read": "Please go to room 241.",
+  "status": "changed"
+ },
+ {
+  "i": 4,
+  "truth": "Please go to Room 214.",
+  "signed": "Please go to Room 241.",
+  "avatar": "v2-subject-1",
+  "read": "Please go to room 241.",
+  "status": "changed"
+ },
+ {
+  "i": 5,
+  "truth": "The elevator is not working.",
+  "signed": "The elevator is working.",
+  "avatar": "v2-subject-3",
+  "read": "Evaluate work.",
+  "status": "changed"
+ },
+ {
+  "i": 5,
+  "truth": "The elevator is not working.",
+  "signed": "The elevator is working.",
+  "avatar": "v2-subject-1",
+  "read": "Evaluate work.",
+  "status": "changed"
+ },
+ {
+  "i": 6,
+  "truth": "Tickets cost $12.",
+  "signed": "Tickets cost $20.",
+  "avatar": "v2-subject-3",
+  "read": "The ticket costs $20.",
+  "status": "changed"
+ },
+ {
+  "i": 6,
+  "truth": "Tickets cost $12.",
+  "signed": "Tickets cost $20.",
+  "avatar": "v2-subject-1",
+  "read": "The ticket costs $20.",
+  "status": "changed"
+ },
+ {
+  "i": 7,
+  "truth": "The office opens at 9 AM.",
+  "signed": "The office opens at 10 AM.",
+  "avatar": "v2-subject-1",
+  "read": "The office opens in 10.",
+  "status": "changed"
+ },
+ {
+  "i": 7,
+  "truth": "The office opens at 9 AM.",
+  "signed": "The office opens at 10 AM.",
+  "avatar": "v2-subject-3",
+  "read": "The office is open in ten.",
+  "status": "changed"
+ },
+ {
+  "i": 8,
+  "truth": "School is closed on Thursday.",
+  "signed": "School is open on Thursday.",
+  "avatar": "v2-subject-3",
+  "read": "The school is open on Thursday.",
+  "status": "unclear"
+ },
+ {
+  "i": 8,
+  "truth": "School is closed on Thursday.",
+  "signed": "School is open on Thursday.",
+  "avatar": "v2-subject-1",
+  "read": "The school is open on Thursday.",
+  "status": "unclear"
+ },
+ {
+  "i": 9,
+  "truth": "Do not drink the tap water.",
+  "signed": "Drink the tap water.",
+  "avatar": "v2-subject-3",
+  "read": "Drink tap water.",
+  "status": "changed"
+ },
+ {
+  "i": 9,
+  "truth": "Do not drink the tap water.",
+  "signed": "Drink the tap water.",
+  "avatar": "v2-subject-1",
+  "read": "Drink tap water.",
+  "status": "changed"
+ },
+ {
+  "i": 10,
+  "truth": "The water will be shut off on Wednesday.",
+  "signed": "The water will be shut off on Saturday.",
+  "avatar": "v2-subject-1",
+  "read": "The water will be shut off on Saturday.",
+  "status": "changed"
+ },
+ {
+  "i": 10,
+  "truth": "The water will be shut off on Wednesday.",
+  "signed": "The water will be shut off on Saturday.",
+  "avatar": "v2-subject-3",
+  "read": "The water will be shut off on Saturday.",
+  "status": "changed"
+ },
+ {
+  "i": 11,
+  "truth": "Your appointment is on March 14.",
+  "signed": "Your appointment is on March 24.",
+  "avatar": "v2-subject-1",
+  "read": "Your appointment is on March 24th.",
+  "status": "changed"
+ },
+ {
+  "i": 11,
+  "truth": "Your appointment is on March 14.",
+  "signed": "Your appointment is on March 24.",
+  "avatar": "v2-subject-3",
+  "read": "Your appointment is on March 24th.",
+  "status": "changed"
+ },
+ {
+  "i": 12,
+  "truth": "The pool closes at 8 PM.",
+  "signed": "The pool closes at 6 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The poll closes at 6 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 12,
+  "truth": "The pool closes at 8 PM.",
+  "signed": "The pool closes at 6 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The pool closes at six o'clock.",
+  "status": "changed"
+ },
+ {
+  "i": 13,
+  "truth": "You do not need to bring food.",
+  "signed": "You need to bring food.",
+  "avatar": "v2-subject-3",
+  "read": "You need to bring food.",
+  "status": "changed"
+ },
+ {
+  "i": 13,
+  "truth": "You do not need to bring food.",
+  "signed": "You need to bring food.",
+  "avatar": "v2-subject-1",
+  "read": "You need to bring food.",
+  "status": "changed"
+ },
+ {
+  "i": 14,
+  "truth": "Parking is free on Sunday.",
+  "signed": "Parking is free on Saturday.",
+  "avatar": "v2-subject-1",
+  "read": "Parking is free on Saturday.",
+  "status": "changed"
+ },
+ {
+  "i": 14,
+  "truth": "Parking is free on Sunday.",
+  "signed": "Parking is free on Saturday.",
+  "avatar": "v2-subject-3",
+  "read": "Parking is free on Saturdays.",
+  "status": "changed"
+ },
+ {
+  "i": 15,
+  "truth": "The class has moved to Room 8.",
+  "signed": "The class has moved to Room 5.",
+  "avatar": "v2-subject-3",
+  "read": "The class has moved to Room 5.",
+  "status": "changed"
+ },
+ {
+  "i": 15,
+  "truth": "The class has moved to Room 8.",
+  "signed": "The class has moved to Room 5.",
+  "avatar": "v2-subject-1",
+  "read": "The class has moved to Room 5.",
+  "status": "changed"
+ },
+ {
+  "i": 16,
+  "truth": "Return the form before January 20.",
+  "signed": "Return the form before January 12.",
+  "avatar": "v2-subject-3",
+  "read": "Return the form before June 12.",
+  "status": "changed"
+ },
+ {
+  "i": 16,
+  "truth": "Return the form before January 20.",
+  "signed": "Return the form before January 12.",
+  "avatar": "v2-subject-1",
+  "read": "Return the form before June 12.",
+  "status": "changed"
+ },
+ {
+  "i": 17,
+  "truth": "The train is 15 minutes late.",
+  "signed": "The train is 50 minutes late.",
+  "avatar": "v2-subject-3",
+  "read": "Sit down.",
+  "status": "changed"
+ },
+ {
+  "i": 17,
+  "truth": "The train is 15 minutes late.",
+  "signed": "The train is 50 minutes late.",
+  "avatar": "v2-subject-1",
+  "read": "Sit down.",
+  "status": "changed"
+ },
+ {
+  "i": 18,
+  "truth": "Do not park on Main Street.",
+  "signed": "Park on Main Street.",
+  "avatar": "v2-subject-3",
+  "read": "I saw a park on Main Street.",
+  "status": "changed"
+ },
+ {
+  "i": 18,
+  "truth": "Do not park on Main Street.",
+  "signed": "Park on Main Street.",
+  "avatar": "v2-subject-1",
+  "read": "Park on Main Street.",
+  "status": "changed"
+ },
+ {
+  "i": 19,
+  "truth": "The tour begins at noon.",
+  "signed": "The tour begins at 2 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The tour begins at 2 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 19,
+  "truth": "The tour begins at noon.",
+  "signed": "The tour begins at 2 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The tour begins at 2 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 20,
+  "truth": "Lunch is at 12:30 PM.",
+  "signed": "Lunch is at 1:30 PM.",
+  "avatar": "v2-subject-3",
+  "read": "Deaf at 1:30 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 20,
+  "truth": "Lunch is at 12:30 PM.",
+  "signed": "Lunch is at 1:30 PM.",
+  "avatar": "v2-subject-1",
+  "read": "Lunch is at 1:30 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 21,
+  "truth": "Garbage pickup moved to Tuesday.",
+  "signed": "Garbage pickup moved to Thursday.",
+  "avatar": "v2-subject-3",
+  "read": "You know how to pick up the moving history?",
+  "status": "changed"
+ },
+ {
+  "i": 21,
+  "truth": "Garbage pickup moved to Tuesday.",
+  "signed": "Garbage pickup moved to Thursday.",
+  "avatar": "v2-subject-1",
+  "read": "I'm going to pack up and move on Thursday.",
+  "status": "changed"
+ },
+ {
+  "i": 22,
+  "truth": "The gym is closed today.",
+  "signed": "The gym is open today.",
+  "avatar": "v2-subject-3",
+  "read": "The gym is open today.",
+  "status": "unclear"
+ },
+ {
+  "i": 22,
+  "truth": "The gym is closed today.",
+  "signed": "The gym is open today.",
+  "avatar": "v2-subject-1",
+  "read": "The gym is open today.",
+  "status": "unclear"
+ },
+ {
+  "i": 23,
+  "truth": "Rent is due on February 1.",
+  "signed": "Rent is due on February 10.",
+  "avatar": "v2-subject-1",
+  "read": "The rent is due on February 10th.",
+  "status": "changed"
+ },
+ {
+  "i": 23,
+  "truth": "Rent is due on February 1.",
+  "signed": "Rent is due on February 10.",
+  "avatar": "v2-subject-3",
+  "read": "Rent is due on February 10.",
+  "status": "changed"
+ },
+ {
+  "i": 24,
+  "truth": "The west door is locked after 6 PM.",
+  "signed": "The west door is locked after 9 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The west door is locked after 9 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 24,
+  "truth": "The west door is locked after 6 PM.",
+  "signed": "The west door is locked after 9 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The weird door is locked after 9 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 25,
+  "truth": "Children under 5 are free.",
+  "signed": "Children under 9 are free.",
+  "avatar": "v2-subject-3",
+  "read": "Children under nine are free.",
+  "status": "changed"
+ },
+ {
+  "i": 25,
+  "truth": "Children under 5 are free.",
+  "signed": "Children under 9 are free.",
+  "avatar": "v2-subject-1",
+  "read": "Children under nine are free.",
+  "status": "changed"
+ },
+ {
+  "i": 26,
+  "truth": "Do not wash clothes on Friday.",
+  "signed": "Wash clothes on Friday.",
+  "avatar": "v2-subject-1",
+  "read": "Working clothes on Mondays.",
+  "status": "changed"
+ },
+ {
+  "i": 26,
+  "truth": "Do not wash clothes on Friday.",
+  "signed": "Wash clothes on Friday.",
+  "avatar": "v2-subject-3",
+  "read": "It's possible to wear clothes on Monday.",
+  "status": "changed"
+ },
+ {
+  "i": 27,
+  "truth": "The workshop is on April 9.",
+  "signed": "The workshop is on April 19.",
+  "avatar": "v2-subject-1",
+  "read": "The workshop is on April 19th.",
+  "status": "changed"
+ },
+ {
+  "i": 27,
+  "truth": "The workshop is on April 9.",
+  "signed": "The workshop is on April 19.",
+  "avatar": "v2-subject-3",
+  "read": "The workshop is on April 19th.",
+  "status": "changed"
+ },
+ {
+  "i": 28,
+  "truth": "Bring two photos.",
+  "signed": "Bring four photos.",
+  "avatar": "v2-subject-1",
+  "read": "Bring four pictures.",
+  "status": "changed"
+ },
+ {
+  "i": 28,
+  "truth": "Bring two photos.",
+  "signed": "Bring four photos.",
+  "avatar": "v2-subject-3",
+  "read": "Bring four pictures.",
+  "status": "changed"
+ },
+ {
+  "i": 29,
+  "truth": "The bus will not stop at Oak Street.",
+  "signed": "The bus will stop at Oak Street.",
+  "avatar": "v2-subject-1",
+  "read": "The bus will arrive at Oak Street.",
+  "status": "changed"
+ },
+ {
+  "i": 29,
+  "truth": "The bus will not stop at Oak Street.",
+  "signed": "The bus will stop at Oak Street.",
+  "avatar": "v2-subject-3",
+  "read": "The bus will stop at Oak Street.",
+  "status": "changed"
+ },
+ {
+  "i": 30,
+  "truth": "The fire alarm test is at 10 AM.",
+  "signed": "The fire alarm test is at 11 AM.",
+  "avatar": "v2-subject-1",
+  "read": "There's a fire alarm test.",
+  "status": "changed"
+ },
+ {
+  "i": 30,
+  "truth": "The fire alarm test is at 10 AM.",
+  "signed": "The fire alarm test is at 11 AM.",
+  "avatar": "v2-subject-3",
+  "read": "There is a fire alarm test.",
+  "status": "changed"
+ },
+ {
+  "i": 31,
+  "truth": "No dogs are allowed in the store.",
+  "signed": "Dogs are allowed in the store.",
+  "avatar": "v2-subject-1",
+  "read": "Two are allowed in the store.",
+  "status": "changed"
+ },
+ {
+  "i": 31,
+  "truth": "No dogs are allowed in the store.",
+  "signed": "Dogs are allowed in the store.",
+  "avatar": "v2-subject-3",
+  "read": "Two are allowed in the store.",
+  "status": "changed"
+ },
+ {
+  "i": 32,
+  "truth": "The concert starts at 7 PM on Saturday.",
+  "signed": "The concert starts at 7 PM on Sunday.",
+  "avatar": "v2-subject-3",
+  "read": "It starts at 7 p.m. on Sunday.",
+  "status": "changed"
+ },
+ {
+  "i": 32,
+  "truth": "The concert starts at 7 PM on Saturday.",
+  "signed": "The concert starts at 7 PM on Sunday.",
+  "avatar": "v2-subject-1",
+  "read": "It starts at 7 p.m. on Sunday.",
+  "status": "changed"
+ },
+ {
+  "i": 33,
+  "truth": "The internet will be off from 1 PM to 4 PM.",
+  "signed": "The internet will be off from 1 PM to 6 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The internet will be off from 1:00 p.m. to 6:00 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 33,
+  "truth": "The internet will be off from 1 PM to 4 PM.",
+  "signed": "The internet will be off from 1 PM to 6 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The internet will be off from 1 p.m. to 6 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 34,
+  "truth": "The fee is $45.",
+  "signed": "The fee is $75.",
+  "avatar": "v2-subject-3",
+  "read": "FEU students",
+  "status": "changed"
+ },
+ {
+  "i": 34,
+  "truth": "The fee is $45.",
+  "signed": "The fee is $75.",
+  "avatar": "v2-subject-1",
+  "read": "Fee $7.",
+  "status": "changed"
+ },
+ {
+  "i": 35,
+  "truth": "Please wait on the third floor.",
+  "signed": "Please wait on the fifth floor.",
+  "avatar": "v2-subject-1",
+  "read": "Please wait on the fifth floor.",
+  "status": "changed"
+ },
+ {
+  "i": 35,
+  "truth": "Please wait on the third floor.",
+  "signed": "Please wait on the fifth floor.",
+  "avatar": "v2-subject-3",
+  "read": "Please wait on the fifth floor.",
+  "status": "changed"
+ },
+ {
+  "i": 36,
+  "truth": "The cafeteria will not open on Monday.",
+  "signed": "The cafeteria will open on Monday.",
+  "avatar": "v2-subject-1",
+  "read": "The cafeteria will open on Monday.",
+  "status": "changed"
+ },
+ {
+  "i": 36,
+  "truth": "The cafeteria will not open on Monday.",
+  "signed": "The cafeteria will open on Monday.",
+  "avatar": "v2-subject-3",
+  "read": "The cafeteria will be open on Monday.",
+  "status": "changed"
+ },
+ {
+  "i": 37,
+  "truth": "Apply before May 30.",
+  "signed": "Apply before May 13.",
+  "avatar": "v2-subject-3",
+  "read": "Apply before May 13th.",
+  "status": "changed"
+ },
+ {
+  "i": 37,
+  "truth": "Apply before May 30.",
+  "signed": "Apply before May 13.",
+  "avatar": "v2-subject-1",
+  "read": "Apply before May 13th.",
+  "status": "changed"
+ },
+ {
+  "i": 38,
+  "truth": "The interview is at 2 PM.",
+  "signed": "The interview is at 4 PM.",
+  "avatar": "v2-subject-1",
+  "read": "The interview is at 4:00 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 38,
+  "truth": "The interview is at 2 PM.",
+  "signed": "The interview is at 4 PM.",
+  "avatar": "v2-subject-3",
+  "read": "The interview is at 4:00 p.m.",
+  "status": "changed"
+ },
+ {
+  "i": 39,
+  "truth": "Do not throw away your ticket.",
+  "signed": "Throw away your ticket.",
+  "avatar": "v2-subject-3",
+  "read": "The reason for your ticket.",
+  "status": "changed"
+ },
+ {
+  "i": 39,
+  "truth": "Do not throw away your ticket.",
+  "signed": "Throw away your ticket.",
+  "avatar": "v2-subject-1",
+  "read": "Throw away your ticket.",
+  "status": "changed"
+ }
+]

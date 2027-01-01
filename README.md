@@ -28,15 +28,17 @@ Translators already have a habit for this: translate it back and compare. Readba
 | True lines confirmed on the first try | 25 of 40 |
 | True lines confirmed after up to 3 signers | 31 of 40 |
 
-The checker was written before this run and was not changed after it. Raw output: [`bench/raw-iris.5.glance.json`](bench/raw-iris.5.glance.json), [`bench/retry.json`](bench/retry.json). Run it again with `node --env-file=.env bench/run.js`.
+The checker was written before this run. A review afterwards found opposite meanings it could have let through ("broken" for "working", "before" for "after"), so it was made stricter, with [tests](test/facts.test.js). `node bench/rescore.js` scores the same stored readbacks with today's checker: the numbers did not change. Raw output: [`bench/raw-iris.5.glance.json`](bench/raw-iris.5.glance.json), [`bench/retry.json`](bench/retry.json). Run it again with `node --env-file=.env bench/run.js`.
 
-"Noon" shows why this is needed: every try at "The tour begins at noon" was read back as a tree, a forest or the woods.
+"Noon" shows why this is needed: every try at "The tour begins at noon" was read back as a tree or a forest.
 
 ## What it does not prove
 - "Facts confirmed" means the facts survived a round trip. It does not grade the ASL. Facial grammar is not checked.
 - When a true line is held, we do not know whether the avatar or the reader was wrong. We hold it either way.
+- AM and PM are often not read back. The line still passes if the hour matches, and the owner is told to check it. A swapped AM and PM is held.
+- Two facts that swap places inside one line ("from 1 to 4", "from 4 to 1") can get through.
 - Avatar and reader come from the same company, so they can share blind spots.
-- Retrying gives a wrong clip more chances to pass. That is why tries stop at three. We have not measured planted mistakes across retries.
+- Retrying gives a wrong clip more chances to pass, so tries stop at three. We tested that: every planted line was also signed by the other two avatars (120 planted clips in all). The same 39 of 40 were stopped by every signer. One line got through, with two of the three signers: a planted "Friday" read back as "Monday". Raw output: [`bench/planted-retry.json`](bench/planted-retry.json).
 - **No Deaf signer has graded these clips yet.** That is the next test and it matters more than this one.
 - Not for emergencies, medical or police information. The server refuses common words for those and says to bring in a qualified interpreter.
 
@@ -48,7 +50,7 @@ npm test
 ```
 
 ## Limits in code
-8 sentences a notice, 140 letters a sentence, 30 lines an hour per address, and a hard stop on total API calls (`MAX_TRIES_TOTAL`). The API key stays on the server. The owner can delete a notice and its clips from our server at any time; what Sign-Speak keeps follows its own policy.
+8 sentences a notice, 140 letters a sentence, 60 lines an hour per address, and a hard stop on total tries (`MAX_TRIES_TOTAL`; one try is one signing and one reading). The API key stays on the server. The owner can delete a notice and its clips from our server at any time; what Sign-Speak keeps follows its own policy.
 
 ## What is new, and credits
 Everything in this repository was written for the IRIS 5 Hackathon during the submission period, with AI coding help. Signing and reading: Sign-Speak API. Typeface: Overpass (SIL OFL). MIT licence.

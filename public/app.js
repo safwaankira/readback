@@ -15,7 +15,7 @@ const SIGNER = { 'v2-subject-2': 'Signer 1', 'v2-subject-1': 'Signer 2', 'v2-sub
 
 // Say in plain words what changed.
 function why(t) {
-  if (t.status === 'match') return 'Every fact came back the same.';
+  if (t.status === 'match') return (t.checks || []).some((c) => c.kind === 'Time' && /[ap]m$/.test(c.want) && !/[ap]m$/.test(c.got)) ? 'The facts came back the same. AM or PM was not read back, so check that yourself.' : 'Every fact came back the same.';
   if (t.status === 'error') return 'This try did not finish. ' + (t.error || '');
   const out = [];
   for (const c of t.checks || []) if (!c.ok) {
@@ -125,10 +125,11 @@ function home() {
 }
 function aslIntro(s, n) {
   const ls = n.lines.filter((l) => l.state === 'ready'); if (!ls.length) return; let i = 0;
-  const v = clip(ls[0].clip, 'This page explained in ASL'), cap = el('p', { class: 'cap', 'aria-live': 'polite' }, ls[0].text);
-  const play = (k) => { i = k; v.src = ls[k].clip; cap.textContent = ls[k].text; v.play(); };
-  v.onended = () => i + 1 < ls.length && play(i + 1);
-  s.hidden = false; s.append(el('div', { class: 'asl' }, v, el('div', { style: 'min-width:0' }, el('span', { class: 'lbl' }, 'This page in ASL. Avatar signing, every line confirmed by Readback.'), cap, el('button', { class: 'btn', type: 'button', onclick: () => play(0) }, 'Play from the start'))));
+  const v = clip(ls[0].clip, 'This page explained in ASL'), cap = el('p', { class: 'cap', 'aria-live': 'polite' }), count = el('span', { class: 'lbl' });
+  const set = (k, go) => { i = k; if (!v.src.endsWith(ls[k].clip)) v.src = ls[k].clip; cap.textContent = ls[k].text; count.textContent = `${k + 1} of ${ls.length}`; back.disabled = !k; next.disabled = k === ls.length - 1; if (go) v.play(); };
+  const back = el('button', { class: 'btn', type: 'button', onclick: () => set(i - 1, true) }, 'Back'), next = el('button', { class: 'btn', type: 'button', onclick: () => set(i + 1, true) }, 'Next');
+  v.onended = () => i + 1 < ls.length && set(i + 1, true); set(0);
+  s.hidden = false; s.append(el('div', { class: 'asl' }, v, el('div', { style: 'min-width:0' }, el('span', { class: 'lbl' }, 'This page in ASL. Avatar signing, every line passed our own check.'), cap, el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => set(0, true) }, 'Play all'), back, next, count))));
 }
 
 async function reader(id) {
@@ -140,18 +141,19 @@ async function reader(id) {
     return el('article', { class: 'line' }, el('div', { class: 'want' }, l.text),
       l.state === 'ready' ? el('div', { class: 'vid' }, clip(l.clip, 'ASL signing: ' + l.text)) : el('div', { class: 'vid none' }, l.state === 'working' ? 'The signing for this line is still being checked.' : l.state === 'pulled' ? 'A reader said this signing is wrong, so it was taken down. Please use the English above, or ask for an interpreter.' : 'We could not confirm the signing for this line, so we do not show it. Please use the English above, or ask for an interpreter.'),
       l.state === 'ready' && el('div', { class: 'info' }, el('div', { class: 'row', style: 'justify-content:space-between' }, el('span', { class: 'why' }, l.by === 'person' ? 'Signed by a person. Checked by IRIS 5.' : 'Signed by an AI avatar. Checked by IRIS 5.'),
-        el('button', { class: 'btn alt', type: 'button', onclick: async () => { try { n = await call(`/api/notices/${id}/lines/${i}/pull`, { method: 'POST' }); draw(); } catch (e) { msg.textContent = e.message; } } }, 'This signing is wrong')), msg));
+        el('button', { class: 'btn alt', type: 'button', onclick: async () => { if (id === 'sample') { l.state = 'pulled'; draw(); return; } try { n = await call(`/api/notices/${id}/lines/${i}/pull`, { method: 'POST' }); draw(); } catch (e) { msg.textContent = e.message; } } }, 'This signing is wrong')), msg));
   }));
-  draw(); wrap.append(el('h1', {}, 'Notice in ASL and English'), el('p', {}, id === 'sample' ? 'A recorded example from a real run.' : 'Play each line. If the signing looks wrong, tell us and it comes down at once.'), list); main.replaceChildren(wrap);
+  if (id === 'sample') { const first = JSON.stringify(n), d0 = draw; const reset = el('button', { class: 'btn alt', type: 'button', onclick: () => { n = JSON.parse(first); show(); } }, 'Reset the example'); const note = el('div', { class: 'row', hidden: true, style: 'margin-bottom:16px' }, el('p', { style: 'margin:0;flex:1 1 300px' }, 'This is an example, so only you see this change. On a live notice the clip comes down for everyone, and Sign-Speak is told.'), reset); var show = () => { d0(); note.hidden = !n.lines.some((l) => l.state === 'pulled'); }; list.addEventListener('click', () => (note.hidden = !n.lines.some((l) => l.state === 'pulled'))); wrap.append(note); }
+  draw(); wrap.prepend(el('h1', {}, 'Notice in ASL and English'), el('p', {}, id === 'sample' ? 'Recorded examples from real runs.' : 'Play each line. If the signing looks wrong, tell us and it comes down at once.')); wrap.append(list); main.replaceChildren(wrap);
 }
 
 async function results() {
   document.title = 'Test results | Readback';
   const d = await (await fetch('/examples/results.json')).json();
   main.replaceChildren(el('section', {}, el('h1', { style: 'font-size:clamp(34px,5vw,56px);margin:16px 0' }, 'How often does it catch a wrong sign?'),
-    el('p', {}, 'We wrote 40 everyday notice lines. For each one, an avatar signed the true line and a second line with one planted mistake: a wrong day, price or room, or a missing “not”. IRIS 5 read all 80 clips. The checking code was written before the test and was not changed after it.'),
+    el('p', {}, 'We wrote 40 everyday notice lines. For each one, an avatar signed the true line and a second line with one planted mistake: a wrong day, price or room, or a missing “not”. IRIS 5 read all 80 clips. The checking code was written before the test. A review later found lines it could have let through, such as “broken” for “working”, so we made it stricter and scored the same 80 readbacks again. The numbers did not change.'),
     el('div', { class: 'nums' }, el('div', {}, el('b', {}, `${d.caught} of 40`), 'planted mistakes were stopped'), el('div', {}, el('b', {}, `${d.first} of 40`), 'true lines were confirmed on the first try'), el('div', {}, el('b', {}, `${d.after} of 40`), 'true lines were confirmed after up to 3 signers')),
-    el('p', {}, el('b', {}, 'What this does not prove. '), 'When a true line is held, we cannot tell if the avatar signed it badly or IRIS 5 misread it. So we hold it. The mistake that got through: a planted “Friday” was read as “Monday”, the day in the true line. The avatar and the reader come from the same company, so they may share blind spots, and grammar on the face is not checked. No Deaf signer has graded these clips yet. That is the next test, and it matters more than this one.'),
+    el('p', {}, el('b', {}, 'What this does not prove. '), 'When a true line is held, we cannot tell if the avatar signed it badly or IRIS 5 misread it. So we hold it. The mistake that got through: a planted “Friday” was read as “Monday”, the day in the true line. We then had all three avatars sign every planted mistake, 120 clips. The other 39 were stopped every time. The avatar and the reader come from the same company, so they may share blind spots, and grammar on the face is not checked. AM and PM are often not read back; we say so on the line. Two facts that swap places inside one line can also get through. No Deaf signer has graded these clips yet. That is the next test, and it matters more than this one.'),
     el('div', { class: 'tbl' }, el('table', {}, el('thead', {}, el('tr', {}, ['The notice says', 'The avatar signed', 'IRIS 5 read back', 'Result'].map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, d.rows.map((r) => { const good = r.planted ? r.status !== 'match' : r.status === 'match';
         return el('tr', {}, el('td', {}, r.truth), el('td', {}, r.signed, r.planted ? ' (planted mistake)' : ''), el('td', {}, r.read), el('td', { class: good ? 'r-ok' : 'r-no' }, r.planted ? (good ? 'Stopped' : 'Got through') : good ? 'Confirmed' : 'Held: ' + why(r))); }))))));

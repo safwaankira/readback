@@ -5,13 +5,13 @@ const TENS = { twenty:20, thirty:30, forty:40, fifty:50, sixty:60, seventy:70, e
 const ORD = { first:1, second:2, third:3, fourth:4, fifth:5, sixth:6, seventh:7, eighth:8, ninth:9, tenth:10 };
 const DAYS = ['monday','tuesday','wednesday','thursday','friday','saturday','sunday'];
 const MONTHS = ['january','february','march','april','may','june','july','august','september','october','november','december'];
-const STOP = new Set(('a an the is are was were be been being am i you your yours we our us they them their it its this that these those there here to of in on at by for from with and or but so if as than then do does did done have has had will would can could should must may might shall please just also very into onto up out off over about all any each every some more most other until till before after between during while when where which who what how only own same too now new one ones get gets got not no never cannot without dont number oclock pm today tomorrow need needs want make sure there\'s let lets').split(' '));
+const STOP = new Set(('a an the is are was were be been being am i you your yours we our us they them their it its this that these those there here to of in on at by for from with and or but so if as than then do does did done have has had will would can could should must may might shall please just also very into onto up out off over about all any each every some more most other between during while when where which who what how own same too now new ones get gets got not no never cannot without dont number oclock pm need needs want make sure there\'s let lets').split(' '));
 const SYN = [
-  ['close','shut','clos'], ['start','begin','began'], ['free','cost','charge'], ['elevator','lift'], ['move','relocat','chang','switch'],
+  ['close','shut','clos'], ['start','begin','began'], ['elevator','lift'], ['move','relocat','chang','switch'],
   ['trash','garbage','rubbish','waste'], ['child','children','kid'], ['bring','carry','tak'], ['meet','meeting'], ['apartment','unit','flat'],
-  ['repair','fix','mainten'], ['enter','entrance','entry','door'], ['arrive','come','show'], ['bus','shuttle'], ['staff','employee','worker'],
+  ['repair','fix','mainten'], ['enter','entrance','entry'], ['arrive','come','show'], ['bus','shuttle'], ['staff','employee','worker'],
   ['begin','start'], ['end','finish','stop','over'], ['store','shop'], ['speak','talk'], ['phone','call','telephone'], ['stair','stairs','staircase','stairway'],
-  ['broken','work'], ['class','cours'], ['street','road'], ['photo','pictur'], ['pick','collect'], ['cancel','call'], ['floor','level'], ['return','back'],
+  ['class','cours'], ['until','till'], ['street','road'], ['photo','pictur'], ['pick','collect'], ['floor','level'], ['return','back'],
 ];
 const NEG = /\b(not|no|never|cannot|without|none|nothing)\b|n't\b|\bcan ?not\b/i;
 
@@ -20,6 +20,7 @@ function normalise(s) {
 }
 
 function wordsToDigits(s) {
+  s = s.replace(/(?<!\b(?:no|any|every|some|this|that|the|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)[\s-])\bone\b(?!\s+of\b)/g, '1');
   const w = s.split(/(\s+|-)/), out = [];
   for (let i = 0; i < w.length; i++) {
     const bare = w[i].replace(/[^a-z]/g, ''), tail = w[i].slice(bare.length);
