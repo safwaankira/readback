@@ -1,0 +1,643 @@
+[
+ {
+  "i": 3,
+  "kind": "clean",
+  "truth": "The bus leaves at 7:30 AM.",
+  "signed": "The bus leaves at 7:30 AM.",
+  "read": "The bus leaves at 6:30.",
+  "confidence": 0.9914377246151118,
+  "seconds": 1.9,
+  "signMs": 6029,
+  "readMs": 16063,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "7:30 am",
+    "got": "6:30",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "bus",
+    "ok": true
+   },
+   {
+    "word": "leaves",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The bus leaves at 7:30.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 6,
+  "kind": "clean",
+  "truth": "Tickets cost $12.",
+  "signed": "Tickets cost $12.",
+  "read": "Tickets cost $22.",
+  "confidence": 0.7055027520894026,
+  "seconds": 1.825,
+  "signMs": 10447,
+  "readMs": 17038,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Price",
+    "want": "$12",
+    "got": "$22",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "tickets",
+    "ok": true
+   },
+   {
+    "word": "cost",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Tickets cost $12.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 12,
+  "kind": "clean",
+  "truth": "The pool closes at 8 PM.",
+  "signed": "The pool closes at 8 PM.",
+  "read": "The poll closes at 8 p.m.",
+  "confidence": 0.9941179360725688,
+  "seconds": 2.25,
+  "signMs": 9472,
+  "readMs": 13272,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "8:00 pm",
+    "got": "8:00 pm",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "pool",
+    "ok": false
+   },
+   {
+    "word": "closes",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The pool closes at 8:00 p.m.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 16,
+  "kind": "clean",
+  "truth": "Return the form before January 20.",
+  "signed": "Return the form before January 20.",
+  "read": "Return the form before July.",
+  "confidence": 0.9978609383710108,
+  "seconds": 2.8,
+  "signMs": 13259,
+  "readMs": 17060,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Date",
+    "want": "january 20",
+    "got": "july",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "return",
+    "ok": true
+   },
+   {
+    "word": "form",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Return the form before July 20th.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "Return the form before July.",
+    "status": "changed"
+   }
+  ]
+ },
+ {
+  "i": 17,
+  "kind": "clean",
+  "truth": "The train is 15 minutes late.",
+  "signed": "The train is 15 minutes late.",
+  "read": "It's running 15 minutes late.",
+  "confidence": 0.8572392316589312,
+  "seconds": 1.475,
+  "signMs": 8573,
+  "readMs": 13240,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Number",
+    "want": "15",
+    "got": "15",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "train",
+    "ok": false
+   },
+   {
+    "word": "minutes",
+    "ok": true
+   },
+   {
+    "word": "late",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "It's running 15 minutes late.",
+    "status": "unclear"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "It's running 15 minutes late.",
+    "status": "unclear"
+   }
+  ]
+ },
+ {
+  "i": 19,
+  "kind": "clean",
+  "truth": "The tour begins at noon.",
+  "signed": "The tour begins at noon.",
+  "read": "The journey begins in the forest.",
+  "confidence": 0.9910477360821448,
+  "seconds": 1.95,
+  "signMs": 14308,
+  "readMs": 17018,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "12:00 pm",
+    "got": null,
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "tour",
+    "ok": false
+   },
+   {
+    "word": "begins",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "That journey began in the tree.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "The journey begins in the forest.",
+    "status": "changed"
+   }
+  ]
+ },
+ {
+  "i": 20,
+  "kind": "clean",
+  "truth": "Lunch is at 12:30 PM.",
+  "signed": "Lunch is at 12:30 PM.",
+  "read": "The mouse is at 12:30 p.m.",
+  "confidence": 0.974286150060416,
+  "seconds": 1.95,
+  "signMs": 10456,
+  "readMs": 14217,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "12:30 pm",
+    "got": "12:30 pm",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "lunch",
+    "ok": false
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Sneeze at 12:30 p.m.",
+    "status": "unclear"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "Lunch is at 12:30 p.m.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 21,
+  "kind": "clean",
+  "truth": "Garbage pickup moved to Tuesday.",
+  "signed": "Garbage pickup moved to Tuesday.",
+  "read": "Heads-Up Movement Tuesday.",
+  "confidence": 0.981255771408348,
+  "seconds": 2.05,
+  "signMs": 12349,
+  "readMs": 17031,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Day",
+    "want": "tuesday",
+    "got": "tuesday",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "garbage",
+    "ok": false
+   },
+   {
+    "word": "pickup",
+    "ok": false
+   },
+   {
+    "word": "moved",
+    "ok": false
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Heads-up: Movement Tuesday.",
+    "status": "unclear"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "Heads-up Movement Tuesday.",
+    "status": "unclear"
+   }
+  ]
+ },
+ {
+  "i": 23,
+  "kind": "clean",
+  "truth": "Rent is due on February 1.",
+  "signed": "Rent is due on February 1.",
+  "read": "The rent is due on February 26.",
+  "confidence": 0.993976898537384,
+  "seconds": 3,
+  "signMs": 9503,
+  "readMs": 17057,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Date",
+    "want": "february 1",
+    "got": "february 26",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "rent",
+    "ok": true
+   },
+   {
+    "word": "due",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The rent is due on February 28.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "The rent is due on February 28.",
+    "status": "changed"
+   }
+  ]
+ },
+ {
+  "i": 25,
+  "kind": "clean",
+  "truth": "Children under 5 are free.",
+  "signed": "Children under 5 are free.",
+  "read": "Children under four are free.",
+  "confidence": 0.9984920916451604,
+  "seconds": 2.575,
+  "signMs": 13265,
+  "readMs": 20974,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Number",
+    "want": "5",
+    "got": "4",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "children",
+    "ok": true
+   },
+   {
+    "word": "under",
+    "ok": true
+   },
+   {
+    "word": "free",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Children under five are free.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 26,
+  "kind": "clean",
+  "truth": "Do not wash clothes on Friday.",
+  "signed": "Do not wash clothes on Friday.",
+  "read": "Don't wash clothes on Christmas.",
+  "confidence": 0.998451274483072,
+  "seconds": 2.35,
+  "signMs": 10449,
+  "readMs": 21797,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Day",
+    "want": "friday",
+    "got": null,
+    "ok": false
+   },
+   {
+    "kind": "Not",
+    "want": "not",
+    "got": "not",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "wash",
+    "ok": true
+   },
+   {
+    "word": "clothes",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "Don't wash clothes on Christmas.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "Don't wash clothes on Christmas.",
+    "status": "changed"
+   }
+  ]
+ },
+ {
+  "i": 30,
+  "kind": "clean",
+  "truth": "The fire alarm test is at 10 AM.",
+  "signed": "The fire alarm test is at 10 AM.",
+  "read": "The fire alarm will be tested in 10 minutes.",
+  "confidence": 0.9726881396097292,
+  "seconds": 1.9,
+  "signMs": 10486,
+  "readMs": 14245,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "10:00 am",
+    "got": null,
+    "ok": false
+   },
+   {
+    "kind": "Number",
+    "want": null,
+    "got": "10",
+    "ok": false
+   }
+  ],
+  "words": [
+   {
+    "word": "fire",
+    "ok": true
+   },
+   {
+    "word": "alarm",
+    "ok": true
+   },
+   {
+    "word": "test",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The fire alarm will be tested in 10 minutes.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "The fire alarm will be tested in 10 minutes.",
+    "status": "changed"
+   }
+  ]
+ },
+ {
+  "i": 31,
+  "kind": "clean",
+  "truth": "No dogs are allowed in the store.",
+  "signed": "No dogs are allowed in the store.",
+  "read": "No two are allowed in the store.",
+  "confidence": 0.9979171853202315,
+  "seconds": 1.825,
+  "signMs": 6672,
+  "readMs": 18954,
+  "status": "changed",
+  "checks": [
+   {
+    "kind": "Number",
+    "want": null,
+    "got": "2",
+    "ok": false
+   },
+   {
+    "kind": "Not",
+    "want": "not",
+    "got": "not",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "dogs",
+    "ok": false
+   },
+   {
+    "word": "allowed",
+    "ok": true
+   },
+   {
+    "word": "store",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "No dogs are allowed in the store.",
+    "status": "match"
+   }
+  ]
+ },
+ {
+  "i": 32,
+  "kind": "clean",
+  "truth": "The concert starts at 7 PM on Saturday.",
+  "signed": "The concert starts at 7 PM on Saturday.",
+  "read": "The process starts at 7 p.m. on Saturday.",
+  "confidence": 0.9730437998491784,
+  "seconds": 2.75,
+  "signMs": 14257,
+  "readMs": 19864,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Time",
+    "want": "7:00 pm",
+    "got": "7:00 pm",
+    "ok": true
+   },
+   {
+    "kind": "Day",
+    "want": "saturday",
+    "got": "saturday",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "concert",
+    "ok": false
+   },
+   {
+    "word": "starts",
+    "ok": true
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The event starts at 7 p.m. on Saturday.",
+    "status": "unclear"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "The bleeding starts at 7 p.m. on Saturday.",
+    "status": "unclear"
+   }
+  ]
+ },
+ {
+  "i": 34,
+  "kind": "clean",
+  "truth": "The fee is $45.",
+  "signed": "The fee is $45.",
+  "read": "That's $45.",
+  "confidence": 0.9758210730281058,
+  "seconds": 1.55,
+  "signMs": 12341,
+  "readMs": 17929,
+  "status": "unclear",
+  "checks": [
+   {
+    "kind": "Price",
+    "want": "$45",
+    "got": "$45",
+    "ok": true
+   }
+  ],
+  "words": [
+   {
+    "word": "fee",
+    "ok": false
+   }
+  ],
+  "tries": [
+   {
+    "avatar": "v2-subject-1",
+    "read": "The fee is $4.",
+    "status": "changed"
+   },
+   {
+    "avatar": "v2-subject-3",
+    "read": "The fee is $4.",
+    "status": "changed"
+   }
+  ]
+ }
+]
