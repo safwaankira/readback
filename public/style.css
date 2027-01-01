@@ -50,3 +50,5 @@ footer{border-top:5px solid var(--ink);padding-top:22px;padding-bottom:44px;font
 @media(max-width:860px){body{font-size:17px}header,main,footer{padding-left:16px;padding-right:16px}.hero,.check,.line,.asl{grid-template-columns:minmax(0,1fr)}.hero{gap:24px;padding-top:6px;padding-bottom:44px}.sheet{padding:12px}.pair{gap:10px}.said{font-size:17px}.card .in{padding:10px}.stamp{font-size:14px;padding:4px 7px 1px}.line .vid{border-right:0;border-bottom:4px solid var(--ink)}.asl div{padding:0 18px 20px}.nums{grid-template-columns:1fr}.nums div+div{border-left:0;border-top:5px solid}nav{gap:16px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #result:not(:empty){margin-bottom:64px}#result .row{margin-top:4px}
+dialog video{max-height:38vh;width:auto;max-width:100%;margin:0 auto}dialog h2{margin-bottom:4px}dialog p{margin:4px 0 12px}
+[hidden]{display:none!important}
